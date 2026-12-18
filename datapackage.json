@@ -1,7 +1,15 @@
 {
   "name": "oecd-minimum-wages",
-  "title": "Minimum wages by country, 1960–2025: real value and share of the median wage (OECD)",
-  "description": "The US federal minimum wage of $7.25 an hour is 24% of the median full-time wage, the lowest share of 32 countries; in France and the UK it is 62% and in Colombia 91%. Statutory minimum wages for 36 countries from 1960 to 2025, hourly and annual, adjusted for inflation and converted to US dollars, plus the minimum as a share of median and mean full-time wages, from the OECD.",
+  "title": "Minimum wages by country",
+  "description": "Statutory minimum wages in 36 countries since 1960, adjusted for inflation, and as a share of the median wage. The US federal minimum is 24% of the median, the lowest of 32 countries.",
+  "keywords": [
+    "minimum wage by country",
+    "minimum wage comparison",
+    "real minimum wage",
+    "minimum wage share of median wage",
+    "us federal minimum wage",
+    "oecd minimum wages"
+  ],
   "licenses": [
     {
       "name": "CC-BY-4.0",
