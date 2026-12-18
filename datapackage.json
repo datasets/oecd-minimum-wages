@@ -1,7 +1,7 @@
 {
   "name": "oecd-minimum-wages",
   "title": "Minimum wages by country",
-  "description": "Statutory minimum wages in 36 countries since 1960, adjusted for inflation, and as a share of the median wage. The US federal minimum is 24% of the median, the lowest of 32 countries.",
+  "description": "The US federal minimum wage is 24% of the median full-time wage, the lowest of 32 countries. Statutory minimum wages in 36 countries since 1960, adjusted for inflation, and as a share of the median wage, from the OECD.",
   "keywords": [
     "minimum wage by country",
     "minimum wage comparison",
