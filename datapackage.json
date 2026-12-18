@@ -1,0 +1,189 @@
+{
+  "name": "oecd-minimum-wages",
+  "title": "Minimum wages by country, 1960–2025: real value and share of the median wage (OECD)",
+  "description": "The US federal minimum wage of $7.25 an hour is 24% of the median full-time wage, the lowest share of 32 countries; in France and the UK it is 62% and in Colombia 91%. Statutory minimum wages for 36 countries from 1960 to 2025, hourly and annual, adjusted for inflation and converted to US dollars, plus the minimum as a share of median and mean full-time wages, from the OECD.",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International: package licence selected by the publisher. Our understanding is that OECD's data terms permit reuse with attribution; this is not a quotation of an explicit CC BY 4.0 designation for these source tables. See https://www.oecd.org/en/about/terms-conditions.html and archive/PROVENANCE.md. Credit: OECD, Real minimum wages; Minimum relative to average wages of full-time workers.",
+      "path": "https://www.oecd.org/en/about/terms-conditions.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OECD, Real minimum wages at constant prices (OECD Data Explorer dataflow OECD.ELS.SAE:DSD_EARNINGS@RMW)",
+      "path": "https://sdmx.oecd.org/public/rest/dataflow/OECD.ELS.SAE/DSD_EARNINGS@RMW/latest"
+    },
+    {
+      "title": "OECD, Minimum relative to average wages of full-time workers (OECD Data Explorer dataflow OECD.ELS.SAE:DSD_EARNINGS@MIN2AVE)",
+      "path": "https://sdmx.oecd.org/public/rest/dataflow/OECD.ELS.SAE/DSD_EARNINGS@MIN2AVE/latest"
+    },
+    {
+      "title": "OECD Data Explorer (browse the same tables)",
+      "path": "https://data-explorer.oecd.org/?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40RMW&df[ag]=OECD.ELS.SAE"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "quarterly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 450,
+    "gate": {
+      "minRows": 1500,
+      "key": [
+        "country_code",
+        "year"
+      ],
+      "dateField": "year"
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/minimum-wages.csv",
+      "name": "minimum-wages",
+      "title": "Statutory minimum wages by country and year: real hourly and annual value, and share of median and mean full-time wages",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country_code",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-3 country code (OECD REF_AREA code)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country name, as given in OECD's data."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "hourly_usd_ppp",
+            "type": "number",
+            "description": "Statutory hourly minimum wage in constant 2025 prices (deflated by the consumer price index), converted at 2025 US dollar purchasing power parities for private consumption. The series for comparing countries. Empty where OECD has no figure.",
+            "unit": "2025 US dollars (PPP) per hour"
+          },
+          {
+            "name": "annual_usd_ppp",
+            "type": "number",
+            "description": "Statutory minimum wage converted to an annual figure, constant 2025 prices, at 2025 US dollar PPPs. Empty where OECD has no figure.",
+            "unit": "2025 US dollars (PPP) per year"
+          },
+          {
+            "name": "hourly_usd_exchange",
+            "type": "number",
+            "description": "Statutory hourly minimum wage in constant 2025 prices, converted at 2025 US dollar exchange rates. Empty where OECD has no figure.",
+            "unit": "2025 US dollars per hour"
+          },
+          {
+            "name": "annual_usd_exchange",
+            "type": "number",
+            "description": "Statutory minimum wage converted to an annual figure, constant 2025 prices, at 2025 US dollar exchange rates. Empty where OECD has no figure.",
+            "unit": "2025 US dollars per year"
+          },
+          {
+            "name": "pct_of_median_wage",
+            "type": "number",
+            "description": "Minimum wage as a percentage of the median earnings of full-time employees (OECD's preferred measure for comparing countries). Empty where OECD has no figure.",
+            "unit": "percent"
+          },
+          {
+            "name": "pct_of_mean_wage",
+            "type": "number",
+            "description": "Minimum wage as a percentage of the mean earnings of full-time employees. Empty where OECD has no figure.",
+            "unit": "percent"
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "minimum-to-median-2025",
+      "title": "The US federal minimum wage is 24% of the median full-time wage, the lowest of 32 countries",
+      "description": "Statutory minimum wage as a share of the median full-time wage, 2025. The US figure is the federal minimum of $7.25; many states and cities set higher minimums.",
+      "resources": [
+        "minimum-wages"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 620,
+        "transform": [
+          {
+            "filter": "datum.year == 2025 && datum.pct_of_median_wage != null && datum.pct_of_median_wage !== ''"
+          },
+          {
+            "calculate": "toNumber(datum.pct_of_median_wage)",
+            "as": "share"
+          },
+          {
+            "calculate": "datum.country_code === 'USA' ? 'United States' : 'Other countries'",
+            "as": "group"
+          }
+        ],
+        "mark": {
+          "type": "bar"
+        },
+        "encoding": {
+          "y": {
+            "field": "country",
+            "type": "nominal",
+            "sort": {
+              "field": "share",
+              "order": "descending"
+            },
+            "title": null
+          },
+          "x": {
+            "field": "share",
+            "type": "quantitative",
+            "title": "Minimum wage as % of median full-time wage, 2025",
+            "scale": {
+              "domain": [
+                0,
+                100
+              ]
+            }
+          },
+          "color": {
+            "field": "group",
+            "type": "nominal",
+            "scale": {
+              "domain": [
+                "United States",
+                "Other countries"
+              ],
+              "range": [
+                "#c0392b",
+                "#8b929d"
+              ]
+            },
+            "legend": null
+          },
+          "tooltip": [
+            {
+              "field": "country",
+              "title": "Country"
+            },
+            {
+              "field": "share",
+              "title": "% of median wage",
+              "format": ".0f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

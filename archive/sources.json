@@ -1,0 +1,42 @@
+{
+  "retrieved": "2026-12-18",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "rmw.csv",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@RMW,1.0/all?dimensionAtObservation=AllDimensions&format=csvfilewithlabels",
+      "bytes": 1724058,
+      "sha256": "ebffc62b8b4f84e5576d131c23688f9d6646d2d1e852037aef55ef93b7bc58fa",
+      "dataflow": "OECD.ELS.SAE:DSD_EARNINGS@RMW(1.0)",
+      "versionsListed": [
+        "1.0"
+      ],
+      "rows": 5910
+    },
+    {
+      "name": "rmw-structure.xml",
+      "url": "https://sdmx.oecd.org/public/rest/dataflow/OECD.ELS.SAE/DSD_EARNINGS@RMW/1.0?references=all",
+      "bytes": 875379,
+      "sha256": "90bfc20115bd80330f57e630402102186049b653755852a7144226a9f88b337a",
+      "dataflow": "OECD.ELS.SAE:DSD_EARNINGS@RMW(1.0)"
+    },
+    {
+      "name": "min2ave.csv",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@MIN2AVE,1.0/all?dimensionAtObservation=AllDimensions&format=csvfilewithlabels",
+      "bytes": 964256,
+      "sha256": "e015af4392a5dd2393e666cf2b0deec3a96fb6583b2cca0185c46d39c9e0724e",
+      "dataflow": "OECD.ELS.SAE:DSD_EARNINGS@MIN2AVE(1.0)",
+      "versionsListed": [
+        "1.0"
+      ],
+      "rows": 2627
+    },
+    {
+      "name": "min2ave-structure.xml",
+      "url": "https://sdmx.oecd.org/public/rest/dataflow/OECD.ELS.SAE/DSD_EARNINGS@MIN2AVE/1.0?references=all",
+      "bytes": 874992,
+      "sha256": "4577e2ffa98c3084f51c34c5aa5d5ce5b206efcf52ed1c40d23bcec2362601d1",
+      "dataflow": "OECD.ELS.SAE:DSD_EARNINGS@MIN2AVE(1.0)"
+    }
+  ]
+}
