@@ -1,4 +1,4 @@
-The US federal minimum wage of $7.25 an hour is 24% of the median full-time wage, the lowest share of the 32 countries with a 2025 figure. In France and the UK the minimum is 62% of the median, and in Colombia 91%. Statutory minimum wages for 36 countries from 1960 to 2025, hourly and annual, adjusted for inflation and converted to US dollars, plus the minimum as a share of median and mean full-time wages, from the OECD.
+The US federal minimum wage of $7.25 an hour is 24% of the median full-time wage, the lowest share of the 32 countries with a 2025 figure. In France and the UK the minimum is 62% of the median, and in Colombia 91%. Statutory minimum wages for 36 countries up to 2025, hourly and annual, adjusted for inflation and converted to US dollars, plus the minimum as a share of median and mean full-time wages, from the OECD. Seven countries, among them the US and France, go back to 1960; the rest start later.
 
 This is a snapshot of OECD's figures as retrieved on 18 December 2026; updated quarterly when OECD publishes new figures (see Upkeep).
 
@@ -33,9 +33,9 @@ Values are copied unchanged from OECD's two tables, joined on country and year. 
 
 ## Source and licence
 
-Source: OECD, "Real minimum wages at constant prices" (dataflow `OECD.ELS.SAE:DSD_EARNINGS@RMW`) and "Minimum relative to average wages of full-time workers" (dataflow `OECD.ELS.SAE:DSD_EARNINGS@MIN2AVE`), version 1.0, retrieved from the OECD Data Explorer API, https://sdmx.oecd.org/public/rest/. The same tables can be browsed at https://data-explorer.oecd.org/. `archive/PROVENANCE.md` lists the requests and checksums.
+Source: OECD, "Real minimum wages at constant prices" (dataflow `OECD.ELS.SAE:DSD_EARNINGS@RMW`) and "Minimum relative to average wages of full-time workers" (dataflow `OECD.ELS.SAE:DSD_EARNINGS@MIN2AVE`), version 1.0, retrieved from the OECD Data Explorer API. The same tables can be browsed at https://data-explorer.oecd.org/. `archive/PROVENANCE.md` lists the requests and checksums.
 
-Licence: Creative Commons Attribution 4.0 International (CC BY 4.0) is our licensing choice for this package, not a quotation of an explicit licence designation for these tables. Our assessment is that OECD's data terms permit redistribution and adaptation with attribution: https://www.oecd.org/en/about/terms-conditions.html. Please cite: OECD (2026), Real minimum wages; Minimum relative to average wages of full-time workers, https://sdmx.oecd.org/public/rest/ (accessed 2026-12-18). This dataset is a reformatting of OECD's tables and is not an official OECD product.
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0) is our licensing choice for this package, not a quotation of an explicit licence designation for these tables. Our assessment is that OECD's data terms permit redistribution and adaptation with attribution: https://www.oecd.org/en/about/terms-conditions.html. Please cite: OECD (2026), Real minimum wages; Minimum relative to average wages of full-time workers, https://data-explorer.oecd.org/ (accessed 2026-12-18). This dataset is a reformatting of OECD's tables and is not an official OECD product.
 
 ## Upkeep
 
