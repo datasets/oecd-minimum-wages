@@ -27,7 +27,7 @@ Values are copied unchanged from OECD's two tables, joined on country and year. 
 
 ## Caveats
 
-- **National minimums only.** The US figures are the federal minimum. Many states and cities set higher minimums.
+- **One figure per country.** The data do not show minimums that differ within a country. The US figures are the federal minimum. Many states and cities set higher minimums.
 - **Countries without a national statutory minimum are not here**, among them Italy, Austria, Switzerland and the Nordic countries.
 - **Israel 2000.** OECD gives 0 for both ratios in 2000; the build treats this as missing and leaves the cells empty.
 
